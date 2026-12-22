@@ -13,7 +13,7 @@ namespace id
     inline constexpr auto mode = "mode", sensitivity = "sensitivity", low = "low", mid = "mid", high = "high",
                           tilt = "tilt", range = "range", attack = "attack", release = "release", smoothing = "smoothing",
                           trail = "trail", intensity = "intensity", glow = "glow", brightness = "brightness", opacity = "opacity",
-                          palette = "palette", freeze = "freeze", quality = "quality", halfRate = "halfRate";
+                          palette = "palette", freeze = "freeze", quality = "quality", halfRate = "halfRate", orbit = "orbit";
     inline juce::String variation (int m)   { return "variation" + juce::String (m); }
 }
 
@@ -36,7 +36,7 @@ private:
     struct
     {
         std::atomic<float> *mode, *sensitivity, *low, *mid, *high, *tilt, *range, *attack, *release, *smoothing, *trail,
-                           *intensity, *glow, *brightness, *opacity, *palette, *freeze, *quality, *halfRate;
+                           *intensity, *glow, *brightness, *opacity, *palette, *freeze, *quality, *halfRate, *orbit;
         std::array<std::atomic<float>*, kNumModes> variation;
     } values;
     std::array<std::atomic<uint32_t>, 3> custom;

@@ -1,4 +1,4 @@
-PRISME 1.0 - visualiseur audio pour FL Studio (Windows 64 bits, VST3)
+PRISME 1.1 - visualiseur audio pour FL Studio (Windows 64 bits, VST3)
 
 INSTALLATION
 1. Ferme FL Studio.
@@ -16,11 +16,12 @@ UTILISATION
 - La fenêtre se redimensionne par le coin en bas à droite.
 - Réglages : glisser pour changer, double-clic pour revenir à la valeur d'origine,
   Maj pour affiner, clic sur la valeur pour la taper.
+- Mode Beam : « Orbit » règle les mouvements de la caméra ; à 0 %, elle reste de face.
 - Mode Spectrum : passe la souris sur la courbe pour lire fréquence, note et niveau.
 - Tout est enregistré avec le projet et peut être automatisé.
 
 LES MODES
-Beam      Oscilloscope stéréo : gauche contre droite, échantillon par échantillon
+Beam      Oscilloscope stéréo en 3D : la caméra tourne autour et change de vue au hasard
 Spectrum  Spectre calibré, crêtes, stéréo et harmoniques de la note détectée
 Strata    Forme d'onde réelle de chacune des six bandes de fréquences
 Halo      Spectre circulaire gauche / droite, avec le faisceau au centre

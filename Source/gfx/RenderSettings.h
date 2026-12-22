@@ -14,7 +14,7 @@ struct ModeInfo { const char* name; const char* description; const char* variati
 
 constexpr std::array<ModeInfo, kNumModes> kModes
 {{
-    { "Beam",      "Stereo oscilloscope: left against right, drawn sample by sample", "Spread",     0.35f },
+    { "Beam",      "Stereo oscilloscope in space: every band winds around the axis", "Spread",     0.35f },
     { "Spectrum",  "Calibrated spectrum with peaks, stereo and harmonics",            "Fill",       0.55f },
     { "Strata",    "The real waveform of each frequency band, triggered",             "Separation", 0.45f },
     { "Halo",      "Circular spectrum, left and right, with the beam at its core",    "Radius",     0.45f },
@@ -36,6 +36,7 @@ struct RenderSettings
 
     // Look
     float intensity = 1.0f, glow = 1.0f, trail = 0.40f, brightness = 1.0f, opacity = 1.0f;
+    float orbit = 0.5f;                        // Beam: how much the camera travels, 0 = still, from the front
     int palette = 0;
     std::array<uint32_t, 3> customColours { kPalettes[kCustomPalette].low, kPalettes[kCustomPalette].mid, kPalettes[kCustomPalette].high };
     std::array<float, kNumModes> variation { 0.35f, 0.55f, 0.45f, 0.45f, 0.30f, 0.45f, 0.45f, 0.50f };

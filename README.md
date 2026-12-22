@@ -15,13 +15,13 @@
 
 </div>
 
-Aucune animation n'est préprogrammée : chaque forme vient d'une mesure du signal. En silence, l'image s'immobilise. Le son, lui, traverse le plugin sans être modifié.
+Aucune forme n'est préprogrammée : tout ce qui est dessiné vient d'une mesure du signal. En silence, l'image s'immobilise. Le son, lui, traverse le plugin sans être modifié.
 
 ## Les huit modes
 
 | | |
 |:---:|:---:|
-| <img src="docs/modes/beam.png" alt="Mode Beam"><br>**Beam** · Oscilloscope stéréo, gauche contre droite, échantillon par échantillon | <img src="docs/modes/spectrum.png" alt="Mode Spectrum"><br>**Spectrum** · Spectre calibré, crêtes, stéréo et harmoniques de la note détectée |
+| <img src="docs/modes/beam.png" alt="Mode Beam"><br>**Beam** · Oscilloscope stéréo en 3D : la caméra tourne autour et change de vue au hasard | <img src="docs/modes/spectrum.png" alt="Mode Spectrum"><br>**Spectrum** · Spectre calibré, crêtes, stéréo et harmoniques de la note détectée |
 | <img src="docs/modes/strata.png" alt="Mode Strata"><br>**Strata** · La vraie forme d'onde de chacune des six bandes | <img src="docs/modes/halo.png" alt="Mode Halo"><br>**Halo** · Spectre circulaire gauche / droite, avec le faisceau au centre |
 | <img src="docs/modes/cymatics.png" alt="Mode Cymatics"><br>**Cymatics** · Du sable sur une plaque qui vibre aux fréquences jouées | <img src="docs/modes/fluid.png" alt="Mode Fluid"><br>**Fluid** · Un fluide simulé, poussé par chaque bande |
 | <img src="docs/modes/terrain.png" alt="Mode Terrain"><br>**Terrain** · Le spectre et ses dernières secondes, en relief | <img src="docs/modes/line.png" alt="Mode Line"><br>**Line** · Une ligne discrète, avec Peak, RMS, Crest et corrélation |
@@ -44,7 +44,7 @@ Il faut une carte graphique compatible OpenGL 3.3. Rien d'autre à installer.
 
 Les commandes apparaissent avec la souris et s'effacent avec elle. La fenêtre se redimensionne librement, et tout est enregistré avec le projet.
 
-- **Image** : mouvement, halo, traînée, luminosité, opacité, plus un réglage propre à chaque mode
+- **Image** : mouvement, halo, traînée, luminosité, opacité, plus un réglage propre à chaque mode et l'orbite de la caméra pour Beam
 - **Signal** : sensibilité globale et par registre (grave, médium, aigu), pente, plage dynamique
 - **Temps** : attaque, relâchement, lissage fréquentiel, pause sur image
 - **Couleurs** : huit palettes et une neuvième à composer soi-même
@@ -73,7 +73,7 @@ flowchart LR
 |---|---|
 | Erreur de niveau, 31 Hz à 15 kHz | moins de 1,2 dB |
 | Cadence sur un écran 165 Hz | 165 images/s |
-| Charge à 165 images/s | environ 25 % d'un cœur, soit 2 % du processeur |
+| Charge à 165 images/s | 25 à 30 % d'un cœur, soit 2 à 3 % du processeur |
 | Latence ajoutée au son | aucune |
 
 ## Compiler

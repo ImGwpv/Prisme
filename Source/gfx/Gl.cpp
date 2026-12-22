@@ -186,42 +186,12 @@ void drawFullscreen()
 }
 
 //==============================================================================
-bool LineRenderer::init()
-{
-    glGenVertexArrays (1, &vao);
-    glGenBuffers (1, &vbo);
-    capacity = 0;
-
-    return shader.build ("line", R"(
-layout (location = 0) in vec4 a;     // x, y, brightness, colour
-layout (location = 1) in vec4 b;
-uniform vec2 size;
-uniform float sigma;
-out vec2 local;                      // along / across the segment, in pixels
-flat out float len;
-flat out float brightness;
-out float tint;
-void main()
-{
-    vec2 d = b.xy - a.xy;
-    len = length (d);
-    vec2 dir = len > 1e-4 ? d / len : vec2 (1.0, 0.0);
-    len = max (len, 0.04);           // a still beam draws a dot
-    float r = sigma * 3.2 + 0.7;
-    vec2 corner = vec2 (gl_VertexID & 1, gl_VertexID >> 1);
-    local = vec2 (mix (-r, len + r, corner.x), mix (-r, r, corner.y));
-    brightness = a.z;
-    tint = mix (a.w, b.w, corner.x);
-    vec2 p = a.xy + dir * local.x + vec2 (-dir.y, dir.x) * local.y;
-    gl_Position = vec4 (p / size * 2.0 - 1.0, 0.0, 1.0);
-    if (brightness <= 0.0) gl_Position = vec4 (2.0, 2.0, 2.0, 1.0);
-}
-)", R"(
+const char* const LineRenderer::fragment = R"(
 in vec2 local;
 flat in float len;
 flat in float brightness;
 in float tint;
-uniform float sigma;
+flat in float sigma;
 out vec4 frag;
 float erf (float x)
 {
@@ -237,7 +207,41 @@ void main()
     float along = 0.5 * (erf (local.x * k) - erf ((local.x - len) * k));
     frag = vec4 (pal (tint) * (brightness * across * along), 0.0);
 }
-)");
+)";
+
+bool LineRenderer::init()
+{
+    glGenVertexArrays (1, &vao);
+    glGenBuffers (1, &vbo);
+    capacity = 0;
+
+    return shader.build ("line", R"(
+layout (location = 0) in vec4 a;     // x, y, brightness, colour
+layout (location = 1) in vec4 b;
+uniform vec2 size;
+uniform float width;
+flat out float sigma;
+out vec2 local;                      // along / across the segment, in pixels
+flat out float len;
+flat out float brightness;
+out float tint;
+void main()
+{
+    sigma = width;
+    vec2 d = b.xy - a.xy;
+    len = length (d);
+    vec2 dir = len > 1e-4 ? d / len : vec2 (1.0, 0.0);
+    len = max (len, 0.04);           // a still beam draws a dot
+    float r = sigma * 3.2 + 0.7;
+    vec2 corner = vec2 (gl_VertexID & 1, gl_VertexID >> 1);
+    local = vec2 (mix (-r, len + r, corner.x), mix (-r, r, corner.y));
+    brightness = a.z;
+    tint = mix (a.w, b.w, corner.x);
+    vec2 p = a.xy + dir * local.x + vec2 (-dir.y, dir.x) * local.y;
+    gl_Position = vec4 (p / size * 2.0 - 1.0, 0.0, 1.0);
+    if (brightness <= 0.0) gl_Position = vec4 (2.0, 2.0, 2.0, 1.0);
+}
+)", fragment);
 }
 
 void LineRenderer::release()
@@ -268,7 +272,7 @@ void LineRenderer::draw (const std::vector<Point>& points, float sigma, int widt
 
     shader.use();
     shader.set ("size", (float) width, (float) height);
-    shader.set ("sigma", sigma);
+    shader.set ("width", sigma);
     shader.texture ("palette", 0, paletteTex);
 
     glEnable (GL_BLEND);

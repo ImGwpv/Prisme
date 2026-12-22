@@ -23,12 +23,21 @@ const SincTable& sinc();
 class BeamTracer
 {
 public:
-    /** half is the deflection, in pixels, of a full-scale signal. */
+    /** u runs along what left and right share, v across it, w towards the viewer. */
+    struct Sample { float u, v, w, colour; };
+    static int oversampling (double sampleRate) noexcept    { return sampleRate > 60000.0 ? 2 : 4; }
+
+    /** The path in space. Without depth, w stays at 0. The last point is the first of the next image. */
+    const std::vector<Sample>& sample (const Frame&, float spread, bool depth);
+
+    /** The path on screen, seen from the front. half is the deflection, in pixels, of a full-scale signal. */
     void trace (const Frame&, juce::Point<float> centre, juce::Point<float> half, float spread, float energy);
     const std::vector<LineRenderer::Point>& getPoints() const noexcept   { return points; }
 private:
     std::vector<LineRenderer::Point> points;
+    std::vector<Sample> samples;
     std::array<std::vector<float>, AnalysisHistory::numChannels> input;
+    std::array<std::vector<float>, kBands> direct;
     float colour = 0.3f;
 };
 

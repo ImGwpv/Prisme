@@ -227,6 +227,12 @@ void SettingsPanel::setMode (int m)
     const auto& info = kModes[(size_t) m];
     variation = std::make_unique<ParameterRow> (processor.state, id::variation (m), info.variation, info.description);
     content.addAndMakeVisible (*variation);
+    orbit = nullptr;
+    if (m == (int) ModeId::beam)
+    {
+        orbit = std::make_unique<ParameterRow> (processor.state, id::orbit, "Orbit", "How much the camera travels around the beam. At 0 it stays in front.");
+        content.addAndMakeVisible (*orbit);
+    }
     layoutContent();
 }
 
@@ -248,7 +254,13 @@ void SettingsPanel::layoutContent()
     {
         title (kModes[(size_t) mode].name);
         variation->setBounds (margin - kOverhang, y, w + 2 * kOverhang, ParameterRow::height);
-        y += ParameterRow::height + 14;
+        y += ParameterRow::height;
+        if (orbit != nullptr)
+        {
+            orbit->setBounds (margin - kOverhang, y, w + 2 * kOverhang, ParameterRow::height);
+            y += ParameterRow::height;
+        }
+        y += 14;
     }
     title ("Colour");
     palette.setBounds (margin - kOverhang, y, w + 2 * kOverhang, palette.preferredHeight());

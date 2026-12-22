@@ -40,13 +40,13 @@ const SincTable& sinc()
 }
 
 //==============================================================================
-void BeamTracer::trace (const Frame& f, juce::Point<float> centre, juce::Point<float> half, float spread, float energy)
+const std::vector<BeamTracer::Sample>& BeamTracer::sample (const Frame& f, float spread, bool depth)
 {
-    points.clear();
+    samples.clear();
     const auto start = (int64_t) std::floor (f.previous), end = (int64_t) std::floor (f.position);
     const auto n = (int) juce::jmin<int64_t> (end - start, (int64_t) (f.sampleRate * 0.1));
     if (n <= 0)
-        return;
+        return samples;
 
     constexpr auto m = SincTable::margin;
     for (size_t c = 0; c < input.size(); ++c)
@@ -57,21 +57,28 @@ void BeamTracer::trace (const Frame& f, juce::Point<float> centre, juce::Point<f
                          : juce::roundToInt (f.sampleRate / (4.0 * kBandCentre[c - AnalysisHistory::firstBand]));
         f.history.readWave ((int) c, end - n - m - delay, (int) input[c].size(), input[c].data());
     }
+    // In depth each band moves a quarter period ahead of its transverse deflection, so it winds
+    // around the axis: the highs become fine coils riding on the slow swing of the bass.
+    if (depth)
+        for (size_t b = Sub; b < (size_t) kBands; ++b)
+        {
+            direct[b].resize (input[0].size());
+            f.history.readWave (AnalysisHistory::firstBand + (int) b, end - n - m, (int) direct[b].size(), direct[b].data());
+        }
 
     const auto& s = f.settings;
     const auto db = [] (float x) { return std::pow (10.0f, x * 0.05f); };
     const auto gain = db (s.sensitivityDb) * s.intensity;
-    const std::array<float, kBands> transverse { 0.0f, 0.30f * db (s.lowDb), 0.9f * db (s.midDb), 1.5f * db (s.midDb), 2.6f * db (s.highDb), 3.6f * db (s.highDb) };
+    const auto low = db (s.lowDb), mid = db (s.midDb), high = db (s.highDb);
+    // Seen from every side, the lows have to open into loops; from the front they would only blur the line.
+    const auto transverse = depth ? std::array<float, kBands> { 0.75f * low, 1.10f * low, 1.6f * mid, 2.0f * mid, 3.0f * high, 3.8f * high }
+                                  : std::array<float, kBands> { 0.0f, 0.30f * low, 0.9f * mid, 1.5f * mid, 2.6f * high, 3.6f * high };
     static constexpr std::array<float, kBands> emphasis { 0.5f, 0.8f, 1.6f, 3.0f, 6.0f, 10.0f };
 
-    const auto oversample = f.sampleRate > 60000.0 ? 2 : 4;
+    const auto oversample = oversampling (f.sampleRate);
     const auto total = n * oversample;
     const auto step = 1.0f / (float) oversample;
-    const auto perPoint = energy / (float) (f.sampleRate * oversample);
-    points.reserve ((size_t) total + 1);
-
-    // Keeps very loud signals inside the frame without a hard edge.
-    const auto limit = [] (float x) { const auto a = std::abs (x); return a < 0.75f ? x : std::copysign (0.75f + 0.25f * std::tanh ((a - 0.75f) * 4.0f), x); };
+    samples.reserve ((size_t) total + 1);
 
     for (int i = 0; i <= total; ++i)
     {
@@ -96,14 +103,38 @@ void BeamTracer::trace (const Frame& f, juce::Point<float> centre, juce::Point<f
 
         const auto l = sinc().at (input[AnalysisHistory::left].data(), pos);
         const auto r = sinc().at (input[AnalysisHistory::right].data(), pos);
-        float across = 0.0f;
-        for (size_t b = Bass; b < (size_t) kBands; ++b)
+        float across = 0.0f, towards = 0.0f;
+        for (size_t b = depth ? Sub : Bass; b < (size_t) kBands; ++b)
             across += transverse[b] * sinc().at (input[AnalysisHistory::firstBand + b].data(), pos);
-        across *= spread * 0.6f;
+        if (depth)
+            for (size_t b = Sub; b < (size_t) kBands; ++b)
+                towards += (b % 2 == 0 ? transverse[b] : -transverse[b]) * sinc().at (direct[b].data(), pos);
 
-        const auto x = limit ((l - across) * gain), y = limit ((r + across) * gain);
-        points.push_back ({ centre.x + x * half.x, centre.y + y * half.y, 0.0f, colour });
+        constexpr auto diagonal = juce::MathConstants<float>::sqrt2 * 0.5f;
+        const auto width = spread * 0.6f * juce::MathConstants<float>::sqrt2 * gain;
+        Sample s { (l + r) * diagonal * gain, (r - l) * diagonal * gain + across * width, towards * width, colour };
+        if (depth)
+        {
+            // Very loud signals bend gently towards a sphere, so the camera never ends up inside the beam.
+            const auto squeeze = 1.0f / std::sqrt (1.0f + (s.u * s.u + s.v * s.v + s.w * s.w) * 0.42f);
+            s.u *= squeeze; s.v *= squeeze; s.w *= squeeze;
+        }
+        samples.push_back (s);
     }
+    return samples;
+}
+
+void BeamTracer::trace (const Frame& f, juce::Point<float> centre, juce::Point<float> half, float spread, float energy)
+{
+    points.clear();
+    const auto perPoint = energy / (float) (f.sampleRate * oversampling (f.sampleRate));
+
+    // Keeps very loud signals inside the frame without a hard edge.
+    const auto limit = [] (float x) { const auto a = std::abs (x); return a < 0.75f ? x : std::copysign (0.75f + 0.25f * std::tanh ((a - 0.75f) * 4.0f), x); };
+
+    constexpr auto diagonal = juce::MathConstants<float>::sqrt2 * 0.5f;
+    for (const auto& s : sample (f, spread, false))
+        points.push_back ({ centre.x + limit ((s.u - s.v) * diagonal) * half.x, centre.y + limit ((s.u + s.v) * diagonal) * half.y, 0.0f, s.colour });
 
     for (size_t i = 0; i + 1 < points.size(); ++i)
     {

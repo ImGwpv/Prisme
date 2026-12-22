@@ -15,13 +15,13 @@
 
 </div>
 
-Nothing is pre-animated: every shape comes from a measurement of the signal. In silence, the picture comes to rest. The audio itself passes through untouched.
+No shape is pre-animated: everything drawn comes from a measurement of the signal. In silence, the picture comes to rest. The audio itself passes through untouched.
 
 ## Eight modes
 
 | | |
 |:---:|:---:|
-| <img src="docs/modes/beam.png" alt="Beam mode"><br>**Beam** · Stereo oscilloscope, left against right, sample by sample | <img src="docs/modes/spectrum.png" alt="Spectrum mode"><br>**Spectrum** · Calibrated spectrum with peaks, stereo and harmonics of the detected note |
+| <img src="docs/modes/beam.png" alt="Beam mode"><br>**Beam** · 3D stereo oscilloscope: the camera circles it and picks new angles at random | <img src="docs/modes/spectrum.png" alt="Spectrum mode"><br>**Spectrum** · Calibrated spectrum with peaks, stereo and harmonics of the detected note |
 | <img src="docs/modes/strata.png" alt="Strata mode"><br>**Strata** · The real waveform of each of six bands | <img src="docs/modes/halo.png" alt="Halo mode"><br>**Halo** · Circular left / right spectrum with the beam at its core |
 | <img src="docs/modes/cymatics.png" alt="Cymatics mode"><br>**Cymatics** · Sand on a plate vibrating at the frequencies being played | <img src="docs/modes/fluid.png" alt="Fluid mode"><br>**Fluid** · A simulated fluid pushed by each band |
 | <img src="docs/modes/terrain.png" alt="Terrain mode"><br>**Terrain** · The spectrum and its last seconds, in relief | <img src="docs/modes/line.png" alt="Line mode"><br>**Line** · One quiet line, with peak, RMS, crest and correlation |
@@ -50,7 +50,7 @@ The **render thread** (OpenGL, HDR) interpolates between real measurements and f
 |---|---|
 | Level error, 31 Hz to 15 kHz | under 1.2 dB |
 | Frame rate on a 165 Hz screen | 165 fps |
-| Load at 165 fps | about 25 % of one core, or 2 % of the CPU |
+| Load at 165 fps | 25 to 30 % of one core, or 2 to 3 % of the CPU |
 | Latency added to the audio | none |
 
 ## Building

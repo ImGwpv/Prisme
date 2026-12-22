@@ -56,6 +56,7 @@ APVTS::ParameterLayout createParameterLayout()
         const auto& info = kModes[(size_t) m];
         addFloat (id::variation (m), juce::String (info.name) + " " + juce::String (info.variation).toLowerCase(), 0.0f, 1.0f, info.variationDefault, percent, fromPercent);
     }
+    addFloat (id::orbit, "Beam orbit", 0.0f, 1.0f, 0.5f, percent, fromPercent);
     return layout;
 }
 
@@ -69,6 +70,7 @@ ParameterReader::ParameterReader (APVTS& s)
     values.trail = raw (id::trail);             values.intensity = raw (id::intensity);   values.glow = raw (id::glow);
     values.brightness = raw (id::brightness);   values.opacity = raw (id::opacity);       values.palette = raw (id::palette);
     values.freeze = raw (id::freeze);           values.quality = raw (id::quality);       values.halfRate = raw (id::halfRate);
+    values.orbit = raw (id::orbit);
     for (int m = 0; m < kNumModes; ++m)
         values.variation[(size_t) m] = raw (id::variation (m));
 
@@ -87,6 +89,7 @@ RenderSettings ParameterReader::renderSettings() const
     r.tiltDbPerOctave = *values.tilt;
     r.rangeDb = *values.range;
     r.trail = *values.trail;
+    r.orbit = *values.orbit;
     r.intensity = *values.intensity;
     r.glow = *values.glow;
     r.brightness = *values.brightness;

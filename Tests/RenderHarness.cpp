@@ -142,6 +142,7 @@ int main (int argc, char** argv)
         s.variation[(size_t) mode] = option ("variation", kModes[(size_t) mode].variationDefault);
         s.trail = option ("trail", s.trail);
         s.glow = option ("glow", s.glow);
+        s.orbit = option ("orbit", s.orbit);
         s.intensity = option ("intensity", s.intensity);
         s.sensitivityDb = option ("sens", 0);
         s.highQuality = option ("hq", 1) > 0;

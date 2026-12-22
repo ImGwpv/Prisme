@@ -87,6 +87,8 @@ class LineRenderer
 public:
     struct Point { float x, y, brightness, colour; };     // pixels; brightness of the segment that starts here
 
+    static const char* const fragment;     // needs local, len, brightness, sigma and tint
+
     bool init();
     void release();
     void draw (const std::vector<Point>&, float sigmaPixels, int width, int height, GLuint palette);

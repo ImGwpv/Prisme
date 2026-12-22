@@ -76,7 +76,7 @@ private:
     Processor& processor;
     juce::Viewport viewport;
     Content content;
-    std::unique_ptr<ParameterRow> variation;
+    std::unique_ptr<ParameterRow> variation, orbit;
     juce::OwnedArray<ParameterRow> signal, motion, look;
     PalettePicker palette;
     juce::OwnedArray<SwitchRow> switches;
