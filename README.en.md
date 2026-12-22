@@ -4,7 +4,7 @@
 
 **A real-time audio visualizer for FL Studio that draws what is actually in the sound.**
 
-[![Version](https://img.shields.io/github/v/release/ImGwpv/Prisme?label=version&color=ff9a00)](https://github.com/ImGwpv/Prisme/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.1.0-ff9a00)](https://github.com/ImGwpv/Prisme/releases/latest)
 ![Format](https://img.shields.io/badge/format-VST3-2b2f36)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20%C2%B7%2064--bit-2b2f36)
 [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-2b2f36)](LICENSE)
