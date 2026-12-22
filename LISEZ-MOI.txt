@@ -1,0 +1,35 @@
+PRISME 1.0 - visualiseur audio pour FL Studio (Windows 64 bits, VST3)
+
+INSTALLATION
+1. Ferme FL Studio.
+2. Copie le dossier « Prisme.vst3 » (le dossier entier, pas son contenu) dans :
+      C:\Program Files\Common Files\VST3
+   Windows demande l'autorisation : accepte.
+3. Ouvre FL Studio, puis Options > Manage plugins > Find installed plugins.
+   Prisme apparaît dans les effets, éditeur « Prisme Audio ».
+4. Ajoute-le sur un slot d'effet du Mixer : sur le Master pour voir tout le morceau,
+   ou sur une piste pour ne voir qu'elle. Il ne modifie jamais le son.
+
+UTILISATION
+- Bouge la souris sur l'image : les modes s'affichent en bas, les réglages en haut à droite.
+  Tout disparaît quand la souris s'arrête.
+- La fenêtre se redimensionne par le coin en bas à droite.
+- Réglages : glisser pour changer, double-clic pour revenir à la valeur d'origine,
+  Maj pour affiner, clic sur la valeur pour la taper.
+- Mode Spectrum : passe la souris sur la courbe pour lire fréquence, note et niveau.
+- Tout est enregistré avec le projet et peut être automatisé.
+
+LES MODES
+Beam      Oscilloscope stéréo : gauche contre droite, échantillon par échantillon
+Spectrum  Spectre calibré, crêtes, stéréo et harmoniques de la note détectée
+Strata    Forme d'onde réelle de chacune des six bandes de fréquences
+Halo      Spectre circulaire gauche / droite, avec le faisceau au centre
+Cymatics  Sable sur une plaque qui vibre aux fréquences jouées
+Fluid     Fluide simulé, poussé par chaque bande
+Terrain   Le spectre et ses dernières secondes en relief
+Line      Une ligne discrète, plus Peak, RMS, Crest et corrélation
+
+SI ÇA NE VA PAS
+- Image saccadée ou PC modeste : désactive « High quality », ou active « Half frame rate ».
+- Image trop calme ou trop agitée : règle « Sensitivity ».
+- Message « OpenGL 3.3 » : mets à jour le pilote de la carte graphique.
